@@ -11,6 +11,7 @@ jobs:
         with:
           flutter-version: '3.47.9'
       - run: flutter pub get
+      - run: flutter gen-l10n
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
         with:

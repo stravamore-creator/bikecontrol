@@ -21,6 +21,14 @@ jobs:
             Set-Content pubspec.yaml -Value $content -NoNewline
           }
 
+      - name: Ensure l10n directory exists
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "lib/l10n" | Out-Null
+          if (-not (Get-ChildItem -Path "lib/l10n" -Filter "*.arb" -ErrorAction SilentlyContinue)) {
+            '{}' | Set-Content -Path "lib/l10n/app_en.arb" -NoNewline
+          }
+
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter build windows --release

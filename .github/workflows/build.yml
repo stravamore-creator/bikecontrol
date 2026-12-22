@@ -7,11 +7,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.9'
-
       - name: Enable generate flag in pubspec.yaml
         shell: pwsh
         run: |
@@ -20,19 +18,9 @@ jobs:
             $content = $content -replace '(?m)^flutter:\s*\r?\n', "flutter:`n  generate: true`n"
             Set-Content pubspec.yaml -Value $content -NoNewline
           }
-
-      - name: Ensure l10n directory exists
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path "lib/l10n" | Out-Null
-          if (-not (Get-ChildItem -Path "lib/l10n" -Filter "*.arb" -ErrorAction SilentlyContinue)) {
-            '{}' | Set-Content -Path "lib/l10n/app_en.arb" -NoNewline
-          }
-
       - run: flutter pub get
-      - run: flutter gen-l10n
+      - run: flutter gen-l10n --arb-dir=lib/i10n --output-dir=lib/i10n --template-arb-file=intl_en.arb --output-localization-file=app_localizations.dart --no-synthetic-package
       - run: flutter build windows --release
-
       - uses: actions/upload-artifact@v4
         with:
           name: bikecontrol-windows

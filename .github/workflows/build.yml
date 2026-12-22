@@ -20,7 +20,7 @@ jobs:
           }
       - run: flutter pub get
       - run: flutter gen-l10n --arb-dir=lib/i10n --output-dir=lib/gen --template-arb-file=intl_en.arb --output-localization-file=l10n.dart --no-synthetic-package
-      - run: flutter build windows --release
+      - run: flutter build windows --release --no-pub
       - uses: actions/upload-artifact@v4
         with:
           name: bikecontrol-windows

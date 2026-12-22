@@ -19,7 +19,7 @@ jobs:
             Set-Content pubspec.yaml -Value $content -NoNewline
           }
       - run: flutter pub get
-      - run: flutter gen-l10n --arb-dir=lib/i10n --output-dir=lib/i10n --template-arb-file=intl_en.arb --output-localization-file=app_localizations.dart --no-synthetic-package
+      - run: flutter gen-l10n --arb-dir=lib/i10n --output-dir=lib/gen --template-arb-file=intl_en.arb --output-localization-file=l10n.dart --no-synthetic-package
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
         with:

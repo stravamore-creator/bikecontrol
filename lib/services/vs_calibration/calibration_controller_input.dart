@@ -114,7 +114,7 @@ class CalibrationControllerInput implements ControllerInputInterceptor {
       return Ignored('', button: button);
     }
     onAnswer(rating);
-    final l10n = AppLocalizations.current;
+    final l10n = lookupAppLocalizations(const Locale('en'));
     return Success(
       switch (rating) {
         CalibrationRating.tooHeavy => l10n.vsCalibrateTooHeavy,
